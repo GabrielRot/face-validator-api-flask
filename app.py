@@ -1,4 +1,4 @@
-from ftplib import print_line
+
 
 import face_recognition
 from flask import Flask, request, jsonify
@@ -26,12 +26,12 @@ def validate_faces():
 
         resultado = face_recognition.compare_faces([face1], face2, tolerance=0.6)
 
-        return jsonify(bool(resultado[0]))
+        return jsonify(bool(resultado[0])), 200
 
     except Exception as e:
         print(str(e))
 
-        return jsonify(False)
+        return jsonify(False), 500
 
 
 
